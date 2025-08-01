@@ -27,9 +27,7 @@ db = get_database()
 menu = st.sidebar.selectbox("🔍 Chọn nhóm phân tích", [
     "👤 Phân tích khách hàng",
     "📈 Hiệu suất bán hàng",
-    "📊 Dự báo & bất thường",
     "🌍 Tổng quan & Gợi ý",
-    "📦 Phân tích sản phẩm"
 ])
 
 # ------------------------ NHÓM 1: PHÂN TÍCH KHÁCH HÀNG ------------------------
@@ -60,14 +58,7 @@ elif menu == "📈 Hiệu suất bán hàng":
     render_monthly_revenue(db)
 
 # ------------------------ NHÓM 3: DỰ BÁO & BẤT THƯỜNG ------------------------
-elif menu == "📊 Dự báo & bất thường":
-    st.header("📊 Dự báo & phát hiện bất thường")
 
-    col1, col2 = st.columns(2)
-    with col1:
-        render_forecast(db)
-    with col2:
-        render_outlier_flag(db)
 
 # ------------------------ NHÓM 4: TỔNG QUAN & GỢI Ý ------------------------
 elif menu == "🌍 Tổng quan & Gợi ý":
@@ -79,7 +70,4 @@ elif menu == "🌍 Tổng quan & Gợi ý":
     with col2:
         render_recommendations(db)
 
-# ------------------------ NHÓM 5: PHÂN TÍCH SẢN PHẨM ------------------------
-elif menu == "📦 Phân tích sản phẩm":
-    st.header("📦 Đồ thị phân tích sản phẩm")
-    render_product_graph(db)
+
