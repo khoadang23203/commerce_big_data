@@ -8,13 +8,9 @@ from components.frequency import render as render_frequency
 from components.top_products import render as render_top_products
 from components.monthly_revenue import render as render_monthly_revenue
 from components.avg_quantity import render as render_avg_quantity
-from components.rfm_segment import render as render_rfm_segment
-from components.pca_rfm import render as render_pca_rfm
-from components.outlier_flag import render as render_outlier_flag
-from components.forecast import render as render_forecast
+
 from components.recommendations import render as render_recommendations
 from components.country_summary import render as render_country_summary
-from components.product_graph import render as render_product_graph
 
 # UI cấu hình
 st.set_page_config(page_title="📊 E-Commerce Dashboard", layout="wide")
@@ -40,9 +36,7 @@ if menu == "👤 Phân tích khách hàng":
     with col2:
         render_frequency(db)
 
-    st.markdown("---")
-    render_rfm_segment(db)
-    render_pca_rfm(db)
+
 
 # ------------------------ NHÓM 2: HIỆU SUẤT BÁN HÀNG ------------------------
 elif menu == "📈 Hiệu suất bán hàng":
